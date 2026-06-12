@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Productivity Dashboard</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 350px;
+        }
+
+        #clock {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        h2 { margin-top: 0; font-weight: 400; }
+
+        .todo-section { margin-top: 2rem; text-align: left; }
+
+        input {
+            width: 70%;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 0.25rem;
+            background: #334155;
+            color: white;
+        }
+
+        button {
+            width: 25%;
+            padding: 0.5rem;
+            border: none;
+            background: var(--accent-color);
+            color: #0f172a;
+            font-weight: bold;
+            border-radius: 0.25rem;
+            cursor: pointer;
+        }
+
+        ul { list-style: none; padding: 0; margin-top: 1rem; }
+
+        li {
+            background: #334155;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        li .delete-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="clock">00:00:00</div>
+        <h2 id="greeting">Hello!</h2>
+
+        <div class="todo-section">
+            <h3>Today's Focus</h3>
+            <div style="display: flex; justify-content: space-between;">
+                <input type="text" id="todo-input" placeholder="Add a task...">
+                <button onclick="addTask()">Add</button>
+            </div>
+            <ul id="todo-list"></ul>
+        </div>
+    </div>
+
+    <script>
+        // 1. Live Clock & Dynamic Greeting Logic
+        function updateDashboard() {
+            const now = new Date();
+            const hours = now.getHours();
+            
+            // Update Clock
+            document.getElementById('clock').innerText = now.toLocaleTimeString();
+
+            // Update Greeting
+            let greeting = "Good evening";
+            if (hours < 12) greeting = "Good morning";
+            else if (hours < 18) greeting = "Good afternoon";
+            
+            document.getElementById('greeting').innerText = `${greeting}, Achiever!`;
+        }
+        setInterval(updateDashboard, 1000);
+        updateDashboard();
+
+        // 2. To-Do List Logic
+        function addTask() {
+            const input = document.getElementById('todo-input');
+            const taskText = input.value.trim();
+            if (taskText === '') return;
+
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span>${taskText}</span>
+                <button class="delete-btn" onclick="this.parentElement.remove()">X</button>
+            `;
+
+            document.getElementById('todo-list').appendChild(li);
+            input.value = '';
+        }
+    </script>
+</body>
+</html>
